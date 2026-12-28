@@ -4,18 +4,16 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { MethodCORE } from './components/MethodCORE';
 import { ServicesSection } from './components/ServicesSection';
-import { DiagnosticSimulator } from './components/DiagnosticSimulator';
 import { Comparisons } from './components/Comparisons';
 import { FounderSection } from './components/FounderSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { FAQSection } from './components/FAQSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { AudienceType, ServiceTier } from './types';
+import { ServiceTier } from './types';
 import { COMPANY_INFO } from './data/content';
 
 function AppContent() {
-  const [currentAudience, setCurrentAudience] = useState<AudienceType>('formules');
   const [selectedService, setSelectedService] = useState<ServiceTier | null>(null);
 
   const handleSelectService = (service: ServiceTier) => {
@@ -44,16 +42,12 @@ function AppContent() {
       
       {/* Main Header with Navigation, Direct Actions & Language Switcher */}
       <Header 
-        currentAudience={currentAudience}
-        onSelectAudience={setCurrentAudience}
         onOpenBooking={handleOpenBooking}
       />
 
       <main className="flex-1">
         {/* Hero Section */}
         <Hero 
-          currentAudience={currentAudience}
-          onSelectAudience={setCurrentAudience}
           onOpenBooking={handleOpenBooking}
         />
 
@@ -62,14 +56,8 @@ function AppContent() {
 
         {/* Prestations & tarifs (100 % professionnels) */}
         <ServicesSection 
-          currentAudience={currentAudience}
-          onSelectAudience={setCurrentAudience}
           onSelectService={handleSelectService}
-        />
-
-        {/* Interactive Diagnostic & ROI Simulator */}
-        <DiagnosticSimulator 
-          onSelectService={handleSelectService}
+          onOpenBooking={handleOpenBooking}
         />
 
         {/* Side-by-Side Objective Comparisons */}

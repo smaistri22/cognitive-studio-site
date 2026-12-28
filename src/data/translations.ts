@@ -1,7 +1,8 @@
-import { CorePillar, ServiceTier, ServiceOption, ComparisonRow, TestimonialItem, FaqItem, ReferenceItem, ServiceCategory } from '../types';
+import { CorePillar, ServiceTier, ServiceOption, ComparisonRow, TestimonialItem, FaqItem, ReferenceItem } from '../types';
 import {
   CORE_PILLARS,
   SERVICE_TIERS,
+  FULL_PACKAGE,
   SERVICE_OPTIONS,
   PRO_COMPARISON,
   FAQ_DATA,
@@ -11,19 +12,13 @@ import {
 import {
   CORE_PILLARS_EN,
   SERVICE_TIERS_EN,
+  FULL_PACKAGE_EN,
   SERVICE_OPTIONS_EN,
   PRO_COMPARISON_EN,
   FAQ_DATA_EN,
   TESTIMONIALS_EN,
   REFERENCES_EN
 } from './content.en';
-
-export interface CategoryInfo {
-  label: string;
-  short: string;
-  title: string;
-  subtitle: string;
-}
 
 export interface Translations {
   common: {
@@ -43,7 +38,6 @@ export interface Translations {
     nav: {
       core: string;
       services: string;
-      simulator: string;
       comparison: string;
       founder: string;
       faq: string;
@@ -59,9 +53,8 @@ export interface Translations {
     description: string;
     scienceNote: string;
     polesTitle: string;
-    poles: { category: ServiceCategory; title: string; desc: string; from: string }[];
     ctaBooking: string;
-    ctaSimulator: string;
+    ctaPricing: string;
     metrics: { value: string; label: string }[];
   };
   methodCore: {
@@ -83,54 +76,17 @@ export interface Translations {
     badge: string;
     title: string;
     subtitle: string;
-    allLabel: string;
-    offersLabel: string;
-    categories: Record<ServiceCategory, CategoryInfo>;
-    pathwayTitle: string;
-    pathway: { step: string; title: string; desc: string }[];
-    cardsView: string;
-    tableView: string;
-    idealForLabel: string;
-    deliverablesLabel: string;
-    roiLabel: string;
-    showDetails: (n: number) => string;
-    hideDetails: string;
-    recommended: string;
-    popular: string;
-    cardFooter: string;
-    tableTitle: string;
-    tableSubtitle: string;
-    colPackage: string;
-    colCategory: string;
-    colPrice: string;
-    colDuration: string;
-    colFormat: string;
-    colDeliverables: string;
-    colAction: string;
+    pathway: { step: string; desc: string }[];
     select: string;
+    choose: string;
     optionsTitle: string;
     optionsSubtitle: string;
-    bannerTitle: string;
-    bannerText: string;
+    toolsNote: string;
+    booking: string;
     bannerWhatsapp: string;
-    bannerSimulator: string;
     tiers: ServiceTier[];
+    full: ServiceTier;
     options: ServiceOption[];
-  };
-  simulator: {
-    badge: string;
-    title: string;
-    subtitle: string;
-    roleLabel: string;
-    roles: { value: 'solo' | 'team' | 'liberal'; title: string; desc: string }[];
-    challengeLabel: string;
-    challenges: { value: 'web' | 'billing' | 'files' | 'security' | 'all'; label: string }[];
-    intensityLabel: string;
-    intensities: { value: 'ponctuel' | 'projet' | 'suivi'; label: string }[];
-    resultBadge: string;
-    priceLabel: string;
-    impactLabel: string;
-    formatLabel: string;
   };
   comparisons: {
     badge: string;
@@ -250,7 +206,6 @@ export const TRANSLATIONS_FR: Translations = {
     nav: {
       core: 'Méthode',
       services: 'Tarifs',
-      simulator: 'Simulateur',
       comparison: 'Comparatif',
       founder: 'Fondateur',
       faq: 'FAQ',
@@ -263,17 +218,11 @@ export const TRANSLATIONS_FR: Translations = {
     specialtyBadge: 'Spécialisé dans les cabinets d’avocats & professions libérales',
     h1Main: 'Le studio numérique',
     h1Accent: 'des cabinets d’avocats & professions libérales.',
-    description: 'Site internet, fichiers de gestion interconnectés, bureau numérique et sécurité des données : nous organisons votre cabinet pour que vous vous consacriez à vos dossiers.',
+    description: 'Site internet, bureau numérique et facturation, finances, sécurité des données et outils IA : nous organisons votre cabinet pour que vous vous consacriez à vos dossiers.',
     scienceNote: 'Un interlocuteur unique, qui étudie le droit et connaît les contraintes d’un cabinet : secret professionnel, déontologie, RGPD.',
     polesTitle: 'Ce que nous mettons en place',
-    poles: [
-      { category: 'web', title: 'Présence en ligne', desc: 'Site du cabinet, prise de rendez-vous en ligne, référencement et fiche Google.', from: 'dès 790 €' },
-      { category: 'fichiers', title: 'Fichiers interconnectés', desc: 'Excel ou Google Sheets reliés entre eux : du temps presté à la facture, sans ressaisie.', from: 'dès 350 €' },
-      { category: 'bureau', title: 'Bureau numérique & sécurité', desc: 'E-mail pro, Drive organisé, double authentification, sauvegardes et RGPD.', from: 'dès 390 €' },
-      { category: 'conseil', title: 'Conseil & organisation', desc: 'Diagnostic offert, refonte de vos processus, documentation et formation.', from: '100 € / h' },
-    ],
     ctaBooking: 'Réserver mon diagnostic offert',
-    ctaSimulator: 'Trouver ma formule (1 min)',
+    ctaPricing: 'Voir les tarifs',
     metrics: [
       { value: 'Offert', label: 'Diagnostic de 2 h si vous poursuivez' },
       { value: '1:1', label: 'Un seul interlocuteur : le fondateur' },
@@ -300,7 +249,7 @@ export const TRANSLATIONS_FR: Translations = {
     ],
     with: [
       { title: 'Une seule saisie :', text: 'chaque information alimente automatiquement les autres fichiers.' },
-      { title: 'Facturation automatisée :', text: 'du temps presté à la facture PDF en quelques minutes.' },
+      { title: 'Facturation automatisée :', text: 'du temps presté au relevé à facturer en quelques minutes.' },
       { title: 'Bureau sécurisé :', text: 'e-mail pro, accès protégés, sauvegardes et registre RGPD.' },
       { title: 'Cabinet visible :', text: 'un site clair, conforme à votre déontologie, avec prise de rendez-vous en ligne.' },
     ],
@@ -308,81 +257,23 @@ export const TRANSLATIONS_FR: Translations = {
   },
   services: {
     badge: 'PRESTATIONS & TARIFS',
-    title: 'Des prix fixes, publiés, sans surprise',
-    subtitle: 'Choisissez une formule clé en main ou composez votre accompagnement. Tous les prix sont nets : TVA non applicable (régime de franchise).',
-    allLabel: 'Tout voir',
-    offersLabel: 'offres',
-    categories: {
-      formules: { label: 'Formules', short: 'Clé en main', title: 'Formules clé en main', subtitle: 'Les prestations les plus demandées par les cabinets, regroupées avec 12 à 14 % d’économie.' },
-      conseil: { label: 'Conseil', short: 'Dès 100 € / h', title: 'Conseil & organisation', subtitle: 'Diagnostic, séances à la carte et refonte de vos processus.' },
-      web: { label: 'Sites', short: 'Dès 790 €', title: 'Présence en ligne', subtitle: 'Des sites sobres, rapides et conformes aux règles de votre profession.' },
-      fichiers: { label: 'Fichiers', short: 'Dès 350 €', title: 'Fichiers interconnectés & automatisation', subtitle: 'Excel ou Google Sheets reliés entre eux : une information saisie une fois alimente tout le reste.' },
-      bureau: { label: 'Bureau & sécurité', short: 'Dès 390 €', title: 'Bureau numérique, sécurité & RGPD', subtitle: 'Un environnement professionnel, séparé de votre vie privée, et des données protégées.' },
-      abonnements: { label: 'Abonnements', short: 'Dès 29 € / mois', title: 'Abonnements mensuels', subtitle: 'Sans engagement, résiliables avec un mois de préavis. 10 % de réduction en paiement annuel.' },
-    },
-    pathwayTitle: 'Comment nous travaillons',
+    title: 'Cinq axes, cinq prix fixes',
+    subtitle: 'Vous choisissez ce dont votre cabinet a besoin. Les prix s’entendent par cabinet. Ils sont nets : TVA non applicable (régime de franchise).',
     pathway: [
-      { step: '1. Diagnostic', title: '2 h offertes si vous poursuivez', desc: 'Outils, fichiers, site et sécurité passés en revue, proposition chiffrée sous 5 jours.' },
-      { step: '2. Mise en place', title: 'Forfait à prix fixe', desc: 'Réalisation, point d’étape et deux séries de corrections incluses.' },
-      { step: '3. Suivi', title: 'Abonnement si vous le souhaitez', desc: 'Maintenance, assistance et évolution, sans engagement.' },
+      { step: '1. Diagnostic', desc: 'Deux heures pour faire le point sur vos outils. Offert si vous poursuivez dans les 30 jours, sinon 200 €.' },
+      { step: '2. Installation', desc: 'Mise en place à prix fixe, avec un point d’étape et deux séries de corrections.' },
+      { step: '3. Autonomie', desc: 'Vous êtes formé, et tout est à votre nom : site, fichiers et comptes.' },
     ],
-    cardsView: 'Fiches détaillées',
-    tableView: 'Comparatif rapide',
-    idealForLabel: 'Pour qui ?',
-    deliverablesLabel: 'Livrables :',
-    roiLabel: 'Résultat attendu :',
-    showDetails: (n) => `Voir les ${n} points`,
-    hideDetails: 'Masquer le détail',
-    recommended: 'Recommandé',
-    popular: 'Populaire',
-    cardFooter: 'Réponse sous 24 h • Sans engagement',
-    tableTitle: 'Tableau comparatif des prestations',
-    tableSubtitle: 'Durées, tarifs, formats et livrables en un coup d’œil.',
-    colPackage: 'Prestation',
-    colCategory: 'Catégorie',
-    colPrice: 'Tarif',
-    colDuration: 'Durée',
-    colFormat: 'Format',
-    colDeliverables: 'Livrables',
-    colAction: 'Action',
-    select: 'Choisir',
-    optionsTitle: 'Options & prestations complémentaires',
-    optionsSubtitle: 'À ajouter à n’importe quelle prestation.',
-    bannerTitle: 'Le diagnostic est offert si vous poursuivez',
-    bannerText: 'Vous ne prenez aucun risque : les 2 h de diagnostic (200 €) sont gratuites si un forfait ou un abonnement est signé dans les 30 jours. Le barème complet est disponible sur simple demande.',
+    select: 'Choisir cet axe',
+    choose: 'Choisir le cabinet complet',
+    optionsTitle: 'À la carte',
+    optionsSubtitle: 'Un skill apprend à Claude une tâche précise de votre métier. Une routine la lance à intervalles réguliers. Leur installation et un an de mises à jour sont compris. Ensuite, vous êtes autonome, sans abonnement.',
+    toolsNote: 'Les abonnements aux outils (Google Workspace, Claude, outil de gestion financière, Plaud, etc.) sont payés directement par le cabinet, à son nom.',
+    booking: 'Réserver mon diagnostic',
     bannerWhatsapp: 'Poser une question sur WhatsApp',
-    bannerSimulator: 'Trouver ma formule (1 min)',
     tiers: SERVICE_TIERS,
+    full: FULL_PACKAGE,
     options: SERVICE_OPTIONS,
-  },
-  simulator: {
-    badge: 'SIMULATEUR',
-    title: 'Quelle formule pour votre cabinet ?',
-    subtitle: 'Trois questions pour obtenir une recommandation et son prix.',
-    roleLabel: '1. Votre structure',
-    roles: [
-      { value: 'solo', title: 'Avocat seul', desc: 'Cabinet individuel' },
-      { value: 'team', title: 'Cabinet avec équipe', desc: 'Associés, collaborateurs' },
-      { value: 'liberal', title: 'Autre profession', desc: 'Libérale ou indépendante' },
-    ],
-    challengeLabel: '2. Votre priorité',
-    challenges: [
-      { value: 'web', label: 'Avoir un site professionnel et être trouvé en ligne' },
-      { value: 'billing', label: 'Facturer plus vite, sans ressaisie, et suivre les impayés' },
-      { value: 'files', label: 'Mettre de l’ordre dans mes fichiers et mes processus' },
-      { value: 'security', label: 'Passer à un e-mail pro et sécuriser les données de mes clients' },
-      { value: 'all', label: 'Un peu tout cela : remettre le cabinet à plat' },
-    ],
-    intensityLabel: '3. Le format souhaité',
-    intensities: [
-      { value: 'ponctuel', label: 'Ponctuel' },
-      { value: 'projet', label: 'Projet complet' },
-      { value: 'suivi', label: 'Suivi régulier' },
-    ],
-    resultBadge: 'Recommandation',
-    priceLabel: 'Tarif (TVA non applicable)',
-    impactLabel: 'Résultat attendu',
-    formatLabel: 'Durée',
   },
   comparisons: {
     badge: 'COMPARATIF',
@@ -446,7 +337,7 @@ export const TRANSLATIONS_FR: Translations = {
         other: 'Autre',
       },
       formula: 'Prestation ou besoin',
-      formulaPlaceholder: 'Diagnostic offert, Site Cabinet, Circuit de facturation…',
+      formulaPlaceholder: 'Diagnostic, Site et relation client, Outils IA…',
       message: 'Décrivez votre cabinet et votre besoin *',
       messagePlaceholder: 'Taille du cabinet, outils utilisés, ce qui vous fait perdre du temps, échéances…',
       sendCopy: '',
@@ -471,7 +362,7 @@ export const TRANSLATIONS_FR: Translations = {
     },
   },
   footer: {
-    brandDesc: 'Studio numérique des cabinets d’avocats et professions libérales à Bruxelles : sites internet, fichiers de gestion interconnectés, bureau numérique et sécurité des données.',
+    brandDesc: 'Studio numérique des cabinets d’avocats et professions libérales à Bruxelles : sites internet, bureau numérique et facturation, finances, sécurité des données et outils IA.',
     legalNote: 'Entreprise individuelle • TVA non applicable (régime de franchise) • Conforme au Code de droit économique belge.',
     address: 'Avenue Heydenberg n°39, 1200 Woluwe-Saint-Lambert, Bruxelles',
     founderLine: 'Fondateur & Responsable : Simon Maistriau',
@@ -505,7 +396,6 @@ export const TRANSLATIONS_EN: Translations = {
     nav: {
       core: 'Method',
       services: 'Pricing',
-      simulator: 'Simulator',
       comparison: 'Comparison',
       founder: 'Founder',
       faq: 'FAQ',
@@ -518,17 +408,11 @@ export const TRANSLATIONS_EN: Translations = {
     specialtyBadge: 'Specialised in law firms & independent professionals',
     h1Main: 'The digital studio',
     h1Accent: 'for law firms & independent professionals.',
-    description: 'Website, interconnected management files, digital office and data security: we organise your practice so you can focus on your cases.',
+    description: 'Website, digital office and billing, finances, data security and AI tools: we organise your practice so you can focus on your cases.',
     scienceNote: 'A single contact who studies law and knows the constraints of a practice: professional secrecy, ethics, GDPR.',
     polesTitle: 'What we set up',
-    poles: [
-      { category: 'web', title: 'Online presence', desc: 'Practice website, online booking, SEO and Google profile.', from: 'from €790' },
-      { category: 'fichiers', title: 'Interconnected files', desc: 'Linked Excel or Google Sheets files: from time recorded to invoice, without re-typing.', from: 'from €350' },
-      { category: 'bureau', title: 'Digital office & security', desc: 'Professional email, organised Drive, two-factor authentication, backups and GDPR.', from: 'from €390' },
-      { category: 'conseil', title: 'Consulting & organisation', desc: 'Free diagnostic, process redesign, documentation and training.', from: '€100 / h' },
-    ],
     ctaBooking: 'Book my free diagnostic',
-    ctaSimulator: 'Find my package (1 min)',
+    ctaPricing: 'See pricing',
     metrics: [
       { value: 'Free', label: '2-hour diagnostic if you go ahead' },
       { value: '1:1', label: 'One contact: the founder' },
@@ -555,7 +439,7 @@ export const TRANSLATIONS_EN: Translations = {
     ],
     with: [
       { title: 'Enter once:', text: 'each piece of information automatically feeds the other files.' },
-      { title: 'Automated billing:', text: 'from time recorded to PDF invoice in minutes.' },
+      { title: 'Automated billing:', text: 'from time recorded to a statement ready to bill in minutes.' },
       { title: 'Secure office:', text: 'professional email, protected access, backups and GDPR records.' },
       { title: 'Visible practice:', text: 'a clear website, compliant with your professional rules, with online booking.' },
     ],
@@ -563,81 +447,23 @@ export const TRANSLATIONS_EN: Translations = {
   },
   services: {
     badge: 'SERVICES & PRICING',
-    title: 'Fixed, published prices, no surprises',
-    subtitle: 'Choose a turnkey package or build your own engagement. All prices are net: VAT not applicable (small-business exemption).',
-    allLabel: 'View all',
-    offersLabel: 'offers',
-    categories: {
-      formules: { label: 'Packages', short: 'Turnkey', title: 'Turnkey packages', subtitle: 'The services practices request most, bundled with 12 to 14% savings.' },
-      conseil: { label: 'Consulting', short: 'From €100 / h', title: 'Consulting & organisation', subtitle: 'Diagnostic, on-demand sessions and process redesign.' },
-      web: { label: 'Websites', short: 'From €790', title: 'Online presence', subtitle: 'Clean, fast websites that respect your professional rules.' },
-      fichiers: { label: 'Files', short: 'From €350', title: 'Interconnected files & automation', subtitle: 'Linked Excel or Google Sheets files: information entered once feeds everything else.' },
-      bureau: { label: 'Office & security', short: 'From €390', title: 'Digital office, security & GDPR', subtitle: 'A professional environment, separate from your private life, with protected data.' },
-      abonnements: { label: 'Subscriptions', short: 'From €29 / month', title: 'Monthly subscriptions', subtitle: 'No commitment, one month’s notice. 10% off with annual payment.' },
-    },
-    pathwayTitle: 'How we work',
+    title: 'Five areas, five fixed prices',
+    subtitle: 'You choose what your practice needs. Prices are per practice. They are net: VAT not applicable (small-business exemption).',
     pathway: [
-      { step: '1. Diagnostic', title: '2 hours, free if you go ahead', desc: 'Tools, files, website and security reviewed; costed proposal within 5 days.' },
-      { step: '2. Set-up', title: 'Fixed-price package', desc: 'Delivery, mid-point review and two rounds of corrections included.' },
-      { step: '3. Support', title: 'Subscription if you wish', desc: 'Maintenance, assistance and improvements, no commitment.' },
+      { step: '1. Diagnostic', desc: 'Two hours to review your tools. Free if you go ahead within 30 days, otherwise €200.' },
+      { step: '2. Installation', desc: 'Set-up at a fixed price, with a mid-point review and two rounds of corrections.' },
+      { step: '3. Independence', desc: 'You are trained, and everything is in your name: website, files and accounts.' },
     ],
-    cardsView: 'Detailed cards',
-    tableView: 'Quick table',
-    idealForLabel: 'Ideal for:',
-    deliverablesLabel: 'Deliverables:',
-    roiLabel: 'Expected result:',
-    showDetails: (n) => `View all ${n} points`,
-    hideDetails: 'Hide details',
-    recommended: 'Recommended',
-    popular: 'Popular',
-    cardFooter: 'Reply within 24h • No commitment',
-    tableTitle: 'Services comparison table',
-    tableSubtitle: 'Durations, prices, formats and deliverables at a glance.',
-    colPackage: 'Service',
-    colCategory: 'Category',
-    colPrice: 'Price',
-    colDuration: 'Duration',
-    colFormat: 'Format',
-    colDeliverables: 'Deliverables',
-    colAction: 'Action',
-    select: 'Select',
-    optionsTitle: 'Options & add-ons',
-    optionsSubtitle: 'Can be added to any service.',
-    bannerTitle: 'The diagnostic is free if you go ahead',
-    bannerText: 'No risk: the 2-hour diagnostic (€200) is free if a package or subscription is signed within 30 days. The full price list is available on request.',
+    select: 'Choose this area',
+    choose: 'Choose the complete practice',
+    optionsTitle: 'Individual items',
+    optionsSubtitle: 'A skill teaches Claude one precise task of your profession. A routine runs it at regular intervals. Installation and one year of updates are included. After that you are independent, with no subscription.',
+    toolsNote: 'Subscriptions to the tools (Google Workspace, Claude, financial management tool, Plaud, etc.) are paid directly by the practice, in its own name.',
+    booking: 'Book my diagnostic',
     bannerWhatsapp: 'Ask on WhatsApp',
-    bannerSimulator: 'Find my package (1 min)',
     tiers: SERVICE_TIERS_EN,
+    full: FULL_PACKAGE_EN,
     options: SERVICE_OPTIONS_EN,
-  },
-  simulator: {
-    badge: 'SIMULATOR',
-    title: 'Which package for your practice?',
-    subtitle: 'Three questions to get a recommendation and its price.',
-    roleLabel: '1. Your structure',
-    roles: [
-      { value: 'solo', title: 'Sole lawyer', desc: 'Individual practice' },
-      { value: 'team', title: 'Firm with a team', desc: 'Partners, associates' },
-      { value: 'liberal', title: 'Other profession', desc: 'Liberal or independent' },
-    ],
-    challengeLabel: '2. Your priority',
-    challenges: [
-      { value: 'web', label: 'Have a professional website and be found online' },
-      { value: 'billing', label: 'Bill faster, without re-typing, and track unpaid invoices' },
-      { value: 'files', label: 'Bring order to my files and processes' },
-      { value: 'security', label: 'Move to professional email and secure my clients’ data' },
-      { value: 'all', label: 'A bit of everything: reset the whole practice' },
-    ],
-    intensityLabel: '3. Preferred format',
-    intensities: [
-      { value: 'ponctuel', label: 'One-off' },
-      { value: 'projet', label: 'Full project' },
-      { value: 'suivi', label: 'Ongoing support' },
-    ],
-    resultBadge: 'Recommendation',
-    priceLabel: 'Price (VAT not applicable)',
-    impactLabel: 'Expected result',
-    formatLabel: 'Duration',
   },
   comparisons: {
     badge: 'COMPARISON',
@@ -701,7 +527,7 @@ export const TRANSLATIONS_EN: Translations = {
         other: 'Other',
       },
       formula: 'Service or need',
-      formulaPlaceholder: 'Free diagnostic, Practice Website, Billing workflow…',
+      formulaPlaceholder: 'Diagnostic, Website and client relations, AI tools…',
       message: 'Describe your practice and your need *',
       messagePlaceholder: 'Size of the practice, tools used, what wastes your time, deadlines…',
       sendCopy: '',
@@ -726,7 +552,7 @@ export const TRANSLATIONS_EN: Translations = {
     },
   },
   footer: {
-    brandDesc: 'Digital studio for law firms and independent professionals in Brussels: websites, interconnected management files, digital office and data security.',
+    brandDesc: 'Digital studio for law firms and independent professionals in Brussels: websites, digital office and billing, finances, data security and AI tools.',
     legalNote: 'Sole proprietorship • VAT not applicable (small-business exemption) • Compliant with the Belgian Code of Economic Law.',
     address: 'Avenue Heydenberg 39, 1200 Woluwe-Saint-Lambert, Brussels',
     founderLine: 'Founder & Managing Director: Simon Maistriau',

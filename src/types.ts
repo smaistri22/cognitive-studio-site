@@ -1,31 +1,18 @@
-// Catégories de prestations (site 100 % professionnel)
-export type ServiceCategory = 'formules' | 'conseil' | 'web' | 'fichiers' | 'bureau' | 'abonnements';
-
-export type AudienceType = 'all' | ServiceCategory;
-
+// Une offre : un des cinq axes, ou le cabinet complet
 export interface ServiceTier {
   id: string;
   name: string;
-  tagline: string;
   price: string;
-  priceDetail?: string;
-  badge?: string;
-  popular?: boolean;
-  target: ServiceCategory;
+  tagline: string;
   features: string[];
-  ctaText: string;
-  highlightNote?: string;
-  duration?: string;
-  format?: string;
-  idealFor?: string;
-  deliverables?: string[];
-  expectedImpact?: string;
+  result: string;
 }
 
+// Une prestation à la carte
 export interface ServiceOption {
   name: string;
+  detail: string;
   price: string;
-  category: ServiceCategory;
 }
 
 export interface CorePillar {

@@ -8,19 +8,14 @@ import {
   Globe
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/content';
-import { AudienceType } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { getTranslations } from '../data/translations';
 
 interface HeaderProps {
-  currentAudience: AudienceType;
-  onSelectAudience: (aud: AudienceType) => void;
   onOpenBooking: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({ 
-  currentAudience, 
-  onSelectAudience,
   onOpenBooking
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -39,7 +34,6 @@ export const Header: React.FC<HeaderProps> = ({
   const navLinks = [
     { name: t.header.nav.core, href: '#methode-core' },
     { name: t.header.nav.services, href: '#services-section' },
-    { name: t.header.nav.simulator, href: '#simulateur' },
     { name: t.header.nav.comparison, href: '#comparatif' },
     { name: t.header.nav.founder, href: '#fondateur' },
     { name: t.header.nav.faq, href: '#faq' },

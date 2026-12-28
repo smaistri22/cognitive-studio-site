@@ -115,7 +115,6 @@ export const Footer: React.FC = () => {
               <li><a href="#top" className="hover:text-white transition-colors">{language === 'fr' ? 'Accueil' : 'Home'}</a></li>
               <li><a href="#methode-core" className="hover:text-white transition-colors">{t.header.nav.core}</a></li>
               <li><a href="#services-section" className="hover:text-white transition-colors">{t.header.nav.services}</a></li>
-              <li><a href="#simulateur" className="hover:text-white transition-colors">{t.header.nav.simulator}</a></li>
               <li><a href="#comparatif" className="hover:text-white transition-colors">{t.header.nav.comparison}</a></li>
               <li><a href="#fondateur" className="hover:text-white transition-colors">{t.header.nav.founder}</a></li>
               <li><a href="#faq" className="hover:text-white transition-colors">{t.header.nav.faq}</a></li>

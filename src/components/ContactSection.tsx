@@ -76,7 +76,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Bonjour Simon,\nJe suis ${formData.name || 'un visiteur'} (${formData.role}).\nFormule: ${formData.formula || 'Audit Stratégique'}.\n${formData.message ? `Projet: ${formData.message}` : ''}`
+    `Bonjour Simon,\nJe suis ${formData.name || 'un visiteur'} (${formData.role}).\nFormule: ${formData.formula || 'Diagnostic'}.\n${formData.message ? `Projet: ${formData.message}` : ''}`
   );
 
   return (
@@ -139,7 +139,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <div className="bg-[#f1e9e8] border border-[#dcc9ca] rounded-xl p-3 flex items-center justify-between">
                     <div className="text-xs">
                       <span className="text-[#7a4e54] font-mono font-bold block">
-                        {language === 'fr' ? 'Formule sélectionnée :' : 'Selected formula:'}
+                        {language === 'fr' ? 'Votre choix :' : 'Your choice:'}
                       </span>
                       <span className="text-[#2f2b2a] font-bold">{selectedService.name} ({selectedService.price})</span>
                     </div>

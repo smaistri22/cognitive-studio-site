@@ -5,39 +5,31 @@ import {
   Compass,
   Scale,
   Globe,
-  FileSpreadsheet,
+  Euro,
   ShieldCheck,
   Briefcase,
   Star
 } from 'lucide-react';
-import { AudienceType, ServiceCategory } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { getTranslations } from '../data/translations';
 
 interface HeroProps {
-  currentAudience: AudienceType;
-  onSelectAudience: (aud: AudienceType) => void;
   onOpenBooking: () => void;
 }
 
-const poleIcon = (category: ServiceCategory) => {
-  switch (category) {
-    case 'web': return <Globe className="w-5 h-5" />;
-    case 'fichiers': return <FileSpreadsheet className="w-5 h-5" />;
-    case 'bureau': return <ShieldCheck className="w-5 h-5" />;
-    default: return <Briefcase className="w-5 h-5" />;
+const axisIcon = (id: string) => {
+  switch (id) {
+    case 'site': return <Globe className="w-5 h-5" />;
+    case 'bureau': return <Briefcase className="w-5 h-5" />;
+    case 'finances': return <Euro className="w-5 h-5" />;
+    case 'securite': return <ShieldCheck className="w-5 h-5" />;
+    default: return <Sparkles className="w-5 h-5" />;
   }
 };
 
-export const Hero: React.FC<HeroProps> = ({ onSelectAudience, onOpenBooking }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
   const { language } = useLanguage();
   const t = getTranslations(language);
-
-  const goToCategory = (category: ServiceCategory) => {
-    onSelectAudience(category);
-    const el = document.getElementById('services-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <section
@@ -93,11 +85,11 @@ export const Hero: React.FC<HeroProps> = ({ onSelectAudience, onOpenBooking }) =
           </button>
 
           <a
-            href="#simulateur"
+            href="#services-section"
             className="px-5 py-3.5 rounded-xl bg-white hover:bg-[#f3efec] text-[#7a4e54] font-semibold text-sm border border-[#dcc9ca] transition-all flex items-center gap-2 shadow-xs hover:border-[#7a4e54]"
           >
             <Compass className="w-4 h-4 text-[#7a4e54]" />
-            <span>{t.hero.ctaSimulator}</span>
+            <span>{t.hero.ctaPricing}</span>
           </a>
         </div>
 
@@ -106,33 +98,32 @@ export const Hero: React.FC<HeroProps> = ({ onSelectAudience, onOpenBooking }) =
           <div className="text-center text-xs font-mono uppercase tracking-wider font-bold text-[#7a4e54] mb-4">
             {t.hero.polesTitle}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {t.hero.poles.map((pole) => (
-              <button
-                key={pole.category}
-                type="button"
-                onClick={() => goToCategory(pole.category)}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {t.services.tiers.map((pole) => (
+              <a
+                key={pole.id}
+                href={`#axe-${pole.id}`}
                 className="group text-left bg-white border border-[#e6dfdb] hover:border-[#7a4e54] rounded-2xl p-5 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col"
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="w-10 h-10 rounded-xl bg-[#f1e9e8] border border-[#dcc9ca] text-[#7a4e54] flex items-center justify-center">
-                    {poleIcon(pole.category)}
+                    {axisIcon(pole.id)}
                   </span>
                   <span className="text-[11px] font-mono font-bold text-[#7a4e54] bg-[#f3efec] border border-[#e6dfdb] rounded-md px-2 py-0.5">
-                    {pole.from}
+                    {pole.price}
                   </span>
                 </div>
                 <h3 className="text-base font-semibold text-[#2f2b2a] font-display mb-1 group-hover:text-[#7a4e54] transition-colors">
-                  {pole.title}
+                  {pole.name}
                 </h3>
                 <p className="text-xs text-[#555555] leading-relaxed flex-1">
-                  {pole.desc}
+                  {pole.tagline}
                 </p>
                 <span className="mt-3 text-xs font-semibold text-[#7a4e54] flex items-center gap-1">
-                  {language === 'fr' ? 'Voir les tarifs' : 'See pricing'}
+                  {language === 'fr' ? 'Voir le détail' : 'See details'}
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
-              </button>
+              </a>
             ))}
           </div>
         </div>
