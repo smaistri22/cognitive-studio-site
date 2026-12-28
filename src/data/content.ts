@@ -121,13 +121,13 @@ export const SERVICE_TIERS: ServiceTier[] = [
     id: 'ia',
     name: 'Outils IA',
     price: '990 €',
-    tagline: 'Claude installé pour un cabinet d’avocats, dans le respect du secret professionnel.',
+    tagline: 'Un assistant IA installé pour un cabinet d’avocats, dans le respect du secret professionnel.',
     features: [
       'Compte professionnel et réglages de confidentialité',
-      'Neuf skills compris : anonymisation, correspondance, état de dossier, note de recherche, organisation du Drive, Code civil, Code judiciaire, Code pénal et Constitution',
+      'Neuf modules IA compris : anonymisation, correspondance, état de dossier, note de recherche, organisation du Drive, Code civil, Code judiciaire, Code pénal et Constitution',
       'Formation à l’utilisation et à la relecture'
     ],
-    result: 'Claude prépare, l’avocat relit et décide.'
+    result: 'L’assistant IA prépare, l’avocat relit et décide.'
   }
 ];
 
@@ -143,10 +143,10 @@ export const FULL_PACKAGE: ServiceTier = {
   };
 
 export const SERVICE_OPTIONS: ServiceOption[] = [
-  { name: 'Skill existant', detail: 'Contentieux, recouvrement, contributions alimentaires, liquidation-partage, recherche croisée, ou un code : instruction criminelle, droit économique, droit international privé, droits d’enregistrement, pénal social, logement bruxellois, habitation durable wallonne', price: '30 €' },
+  { name: 'Module IA existant', detail: 'Contentieux, recouvrement, contributions alimentaires, liquidation-partage, recherche croisée, ou un code : instruction criminelle, droit économique, droit international privé, droits d’enregistrement, pénal social, logement bruxellois, habitation durable wallonne', price: '30 €' },
   { name: 'Routine', detail: 'Contrôle des e-mails, traitement des dictées Plaud ou mise à jour des codes', price: '75 €' },
-  { name: 'Skill sur mesure, simple', detail: 'Une tâche, à partir de vos consignes et de vos modèles', price: '125 €' },
-  { name: 'Skill sur mesure, complexe', detail: 'Avec un tableur ou une connexion à d’autres outils', price: '200 €' },
+  { name: 'Module IA sur mesure, simple', detail: 'Une tâche, à partir de vos consignes et de vos modèles', price: '125 €' },
+  { name: 'Module IA sur mesure, complexe', detail: 'Avec un tableur ou une connexion à d’autres outils', price: '200 €' },
   { name: 'Script d’interconnexion, simple', detail: 'Relie deux outils ou fichiers du cabinet', price: '200 €' },
   { name: 'Script d’interconnexion, complexe', detail: 'Relie plusieurs outils ou enchaîne plusieurs étapes', price: '300 €' },
   { name: 'Travail complémentaire', detail: 'Toute autre demande, sans abonnement', price: '100 € / h' }
@@ -230,7 +230,7 @@ export const FAQ_DATA: FaqItem[] = [
   {
     category: 'methode',
     question: 'Avec quels outils travaillez-vous ?',
-    answer: 'Le bureau numérique est installé dans Google Workspace, et les outils IA avec Claude. Les abonnements à ces outils sont payés directement par le cabinet, à son nom.'
+    answer: 'Le bureau numérique est installé dans Google Workspace, et les outils IA reposent sur un assistant IA professionnel. Les abonnements à ces outils sont payés directement par le cabinet, à son nom.'
   },
   {
     category: 'methode',
@@ -240,7 +240,7 @@ export const FAQ_DATA: FaqItem[] = [
   {
     category: 'tarifs',
     question: 'Y a-t-il un abonnement à payer ?',
-    answer: 'Pas chez nous. Chaque axe a un prix fixe. Pour les skills et les routines à la carte, l’installation et un an de mises à jour sont compris. Ensuite, vous êtes autonome ; toute autre demande est facturée 100 € de l’heure. Seuls les abonnements aux outils (Google Workspace, Claude, etc.) restent à payer, directement à leurs éditeurs.'
+    answer: 'Pas chez nous. Chaque axe a un prix fixe. Pour les modules IA et les routines à la carte, l’installation et un an de mises à jour sont compris. Ensuite, vous êtes autonome ; toute autre demande est facturée 100 € de l’heure. Seuls les abonnements aux outils (Google Workspace, assistant IA, etc.) restent à payer, directement à leurs éditeurs.'
   }
 ];
 

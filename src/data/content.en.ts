@@ -88,13 +88,13 @@ export const SERVICE_TIERS_EN: ServiceTier[] = [
     id: 'ia',
     name: 'AI tools',
     price: '€990',
-    tagline: 'Claude set up for a law firm, with respect for professional secrecy.',
+    tagline: 'An AI assistant set up for a law firm, with respect for professional secrecy.',
     features: [
       'Professional account and privacy settings',
-      'Nine skills included: anonymisation, correspondence, matter status, research note, Drive organisation, and the Belgian Civil Code, Judicial Code, Criminal Code and Constitution',
+      'Nine AI modules included: anonymisation, correspondence, matter status, research note, Drive organisation, and the Belgian Civil Code, Judicial Code, Criminal Code and Constitution',
       'Training in using it and reviewing its work'
     ],
-    result: 'Claude prepares, the lawyer reviews and decides.'
+    result: 'The AI assistant prepares, the lawyer reviews and decides.'
   }
 ];
 
@@ -110,10 +110,10 @@ export const FULL_PACKAGE_EN: ServiceTier = {
   };
 
 export const SERVICE_OPTIONS_EN: ServiceOption[] = [
-  { name: 'Existing skill', detail: 'Litigation, debt recovery, child support, liquidation and division of property, cross-referenced research, or one Belgian code: criminal procedure, economic law, private international law, registration duties, social criminal law, Brussels housing, Walloon sustainable housing', price: '€30' },
+  { name: 'Existing AI module', detail: 'Litigation, debt recovery, child support, liquidation and division of property, cross-referenced research, or one Belgian code: criminal procedure, economic law, private international law, registration duties, social criminal law, Brussels housing, Walloon sustainable housing', price: '€30' },
   { name: 'Routine', detail: 'Email check, processing of Plaud dictations or updating the codes', price: '€75' },
-  { name: 'Custom skill, simple', detail: 'One task, based on your instructions and templates', price: '€125' },
-  { name: 'Custom skill, complex', detail: 'With a spreadsheet or a connection to other tools', price: '€200' },
+  { name: 'Custom AI module, simple', detail: 'One task, based on your instructions and templates', price: '€125' },
+  { name: 'Custom AI module, complex', detail: 'With a spreadsheet or a connection to other tools', price: '€200' },
   { name: 'Integration script, simple', detail: 'Links two of the firm’s tools or files', price: '€200' },
   { name: 'Integration script, complex', detail: 'Links several tools or chains several steps', price: '€300' },
   { name: 'Additional work', detail: 'Any other request, no subscription', price: '€100 / h' }
@@ -136,9 +136,9 @@ export const FAQ_DATA_EN: FaqItem[] = [
   { category: 'tarifs', question: 'Who owns the website, files and accounts?', answer: 'You do, once paid in full. Domain names, licences and accounts are opened in your name, and every delivery comes with documentation so you can change provider if you wish.' },
   { category: 'methode', question: 'I am not comfortable with technology. Will I manage?', answer: 'That is exactly the point. We start from your real habits, keep tools simple (Gmail, Google Drive, Google Calendar, Google Sheets), and every delivery includes hands-on training and a written guide.' },
   { category: 'methode', question: 'Do you replace my accountant?', answer: 'No. We set up your statements of services, your fee tracking and your financial management tool. Bookkeeping and tax returns remain their responsibility.' },
-  { category: 'methode', question: 'Which tools do you work with?', answer: 'The digital office is set up in Google Workspace, and the AI tools with Claude. Subscriptions to these tools are paid directly by the practice, in its own name.' },
+  { category: 'methode', question: 'Which tools do you work with?', answer: 'The digital office is set up in Google Workspace, and the AI tools rely on a professional AI assistant. Subscriptions to these tools are paid directly by the practice, in its own name.' },
   { category: 'methode', question: 'How much of my time will it take?', answer: 'About 1 to 2 hours a week during set-up, mainly to validate choices and review texts. After that, you are independent.' },
-  { category: 'tarifs', question: 'Is there a subscription to pay?', answer: 'Not with us. Each area has a fixed price. For individual skills and routines, installation and one year of updates are included. After that you are independent; any other request is billed at €100 per hour. Only the subscriptions to the tools themselves (Google Workspace, Claude, etc.) remain, paid directly to their publishers.' }
+  { category: 'tarifs', question: 'Is there a subscription to pay?', answer: 'Not with us. Each area has a fixed price. For individual AI modules and routines, installation and one year of updates are included. After that you are independent; any other request is billed at €100 per hour. Only the subscriptions to the tools themselves (Google Workspace, AI assistant, etc.) remain, paid directly to their publishers.' }
 ];
 
 export const TESTIMONIALS_EN: TestimonialItem[] = [
