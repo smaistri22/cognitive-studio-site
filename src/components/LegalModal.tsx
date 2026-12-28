@@ -238,7 +238,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose }) => {
                 </p>
 
                 <p>
-                  <strong className="text-[#262322]">Limites liées au conseil et à l'Intelligence Artificielle (Pôle Professionnel) :</strong> Cognitive Studio conseille le client sur l'organisation et l'utilisation d'outils technologiques avancés (logiciels Low-Code, CRM, bases Notion, Intelligence Artificielle générative type OpenAI, Anthropic, Google Gemini).
+                  <strong className="text-[#262322]">Limites liées au conseil et à l'Intelligence Artificielle (Pôle Professionnel) :</strong> Cognitive Studio conseille le client sur l'organisation et l'utilisation d'outils technologiques avancés (logiciels Low-Code, CRM, bases Notion, outils d'intelligence artificielle générative).
                 </p>
 
                 <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#5a5052]">
