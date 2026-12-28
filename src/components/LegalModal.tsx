@@ -297,7 +297,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose }) => {
                 <p className="text-xs text-[#5a5052]">
                   • <strong>Minimisation :</strong> Aucune donnée superflue n'est archivée.<br />
                   • <strong>Cloisonnement étanche :</strong> Les dossiers opérationnels sont chiffrés et uniquement accessibles par Simon Maistriau.<br />
-                  • <strong>Vigilance IA & Confidentialité (« Opt-out ») :</strong> Lors des audits et déploiements d'outils d'IA pour nos clients, nous appliquons systématiquement les protocoles de désactivation de l'entraînement des modèles (« Zero Data Retention » / « Training Opt-out ») pour préserver le secret des affaires et les secrets professionnels.
+                  • <strong>Vigilance IA & Confidentialité (« Opt-out ») :</strong> Lors des audits et déploiements d'outils d'IA pour nos clients, nous appliquons systématiquement la désactivation de l'entraînement des modèles (« Training Opt-out ») pour préserver le secret des affaires et les secrets professionnels.
                 </p>
               </div>
 
